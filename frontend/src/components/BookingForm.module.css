@@ -1,0 +1,268 @@
+.wrapper {
+    --ink: #16302b;
+    --paper: #f5f6f2;
+    --primary: #2f6f62;
+    --primary-dark: #1f4e44;
+    --accent: #e8a33d;
+    --line: #dde1d9;
+    --error: #b3261e;
+    --error-bg: #fbeceb;
+    --success-bg: #eaf3ec;
+    --muted: #5b6b64;
+  
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 3rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  
+  .header {
+    margin-bottom: 1.75rem;
+  }
+  
+  .eyebrow {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin: 0 0 0.4rem;
+  }
+  
+  .title {
+    font-family: var(--font-fraunces), serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  
+  .subtitle {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+  
+  .section {
+    margin-bottom: 1.5rem;
+  }
+  
+  .label {
+    display: block;
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  
+  .input,
+  .textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.95rem;
+    padding: 0.7rem 0.8rem;
+    border: 1.5px solid var(--line);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color 0.15s ease;
+  }
+  
+  .textarea {
+    resize: vertical;
+    min-height: 4.5rem;
+  }
+  
+  .input:focus-visible,
+  .textarea:focus-visible,
+  .chip:focus-visible,
+  .submit:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  
+  .input::placeholder,
+  .textarea::placeholder {
+    color: #9aa39d;
+  }
+  
+  .fieldError {
+    display: block;
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.78rem;
+    color: var(--error);
+    margin-top: 0.35rem;
+  }
+  
+  /* --- Slot picker: grouped chip grid, not a dropdown --- */
+  
+  .dayGroup {
+    margin-bottom: 1rem;
+  }
+  
+  .dayLabel {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+  }
+  
+  .chipGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+    gap: 0.5rem;
+  }
+  
+  .chip {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.55rem 0.4rem;
+    border: 1.5px solid var(--line);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  
+  .chip:hover {
+    border-color: var(--primary);
+  }
+  
+  .chipSelected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  
+  @media (prefers-reduced-motion: no-preference) {
+    .chip:active {
+      transform: scale(0.96);
+    }
+  }
+  
+  .emptyState,
+  .loadingState {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 1rem;
+    border: 1.5px dashed var(--line);
+    border-radius: 0.5rem;
+    text-align: center;
+  }
+  
+  /* --- Ticket stub: the signature element, shown once a slot is picked --- */
+  
+  .ticket {
+    position: relative;
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.3rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 0.75rem;
+    overflow: visible;
+  }
+  
+  .ticket::before,
+  .ticket::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--paper);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .ticket::before {
+    left: -0.55rem;
+  }
+  
+  .ticket::after {
+    right: -0.55rem;
+  }
+  
+  .ticketPerforation {
+    border-top: 1.5px dashed rgba(245, 246, 242, 0.35);
+    margin: 0.85rem 0;
+  }
+  
+  .ticketEyebrow {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.3rem;
+  }
+  
+  .ticketTime {
+    font-family: var(--font-fraunces), serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .ticketMeta {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.85rem;
+    color: rgba(245, 246, 242, 0.75);
+    margin: 0.7rem 0 0;
+  }
+  
+  /* --- Status messages --- */
+  
+  .formError {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.88rem;
+    color: var(--error);
+    background: var(--error-bg);
+    border-radius: 0.5rem;
+    padding: 0.7rem 0.9rem;
+    margin: 0 0 1rem;
+  }
+  
+  .formSuccess {
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.88rem;
+    color: var(--primary-dark);
+    background: var(--success-bg);
+    border-radius: 0.5rem;
+    padding: 0.7rem 0.9rem;
+    margin: 0 0 1rem;
+  }
+  
+  .submit {
+    width: 100%;
+    font-family: var(--font-plex), sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  
+  .submit:hover:not(:disabled) {
+    background: var(--primary-dark);
+  }
+  
+  .submit:disabled {
+    background: #a9b8b3;
+    cursor: not-allowed;
+  }
